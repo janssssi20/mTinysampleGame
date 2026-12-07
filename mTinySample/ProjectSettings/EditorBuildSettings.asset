@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/World.unity
     guid: ddf76b39623b1a842894d86372c02a55
+  - enabled: 1
+    path: Assets/Scenes/MiniGames.unity
+    guid: 67232fad9cc2e034f9af45c9a19d267d
   m_configObjects: {}

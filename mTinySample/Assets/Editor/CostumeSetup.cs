@@ -475,8 +475,14 @@ public static class CostumeSetup
         close.gameObject.AddComponent<TouchButtonFeedback>();
         Img(close.transform, "icon", UIEnhancer.LoadIcon("icon_home"), new Vector2(0.5f, 0.5f), new Vector2(0f, 4f), new Vector2(58f, 58f));
 
+        // Both boards sit in one container that shrinks to fit narrow
+        // screens (4:3 tablets); on 16:9 it stays full size
+        RectTransform boards = Rect("boards", panel);
+        Place(boards, new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(1850f, 880f));
+        UIFixSetup.Fit(boards, FitToScreen.Mode.Shrink, 20f, 20f, 150f, 16f);
+
         // ---------------- LEFT: COSTUME ----------------
-        Image left = Board(panel, "costumeBoard", new Vector2(-475f, -60f), Icon(Costume.Panda), Color.white, "Costume", Music);
+        Image left = Board(boards, "costumeBoard", new Vector2(-475f, 0f), Icon(Costume.Panda), Color.white, "Costume", Music);
 
         Image floor = Img(left.transform, "floor", knob, new Vector2(0.5f, 0.5f), new Vector2(-260f, -150f), new Vector2(300f, 54f));
         floor.color = Hex("CFE3F5"); floor.preserveAspect = false;
@@ -531,7 +537,7 @@ public static class CostumeSetup
         }
 
         // ---------------- RIGHT: BACKGROUNDS ----------------
-        Image right = Board(panel, "backgroundsBoard", new Vector2(475f, -60f), PictureIcon(), Orange, "Backgrounds", Move);
+        Image right = Board(boards, "backgroundsBoard", new Vector2(475f, 0f), PictureIcon(), Orange, "Backgrounds", Move);
         RectTransform worldList = ScrollList(right.transform, "backgroundList", new Vector2(0f, -45f), new Vector2(860f, 730f),
             new Vector2(400f, 290f), new Vector2(20f, 24f));
 
@@ -783,7 +789,7 @@ public static class CostumeSetup
         msg.enableWordWrapping = true; msg.enableAutoSizing = true; msg.fontSizeMin = 24; msg.fontSizeMax = 34;
         Image pic = Img(body_.transform, "picture", null, new Vector2(0.5f, 0.5f), new Vector2(-200f, -20f), new Vector2(330f, 330f));
         pic.preserveAspect = true; pic.gameObject.AddComponent<Bob>().height = 10f;
-        TMP_Text plusSign = Txt(body_.transform, "plus", "+", 80, Orange, title, new Vector2(0.5f, 0.5f), new Vector2(-10f, -20f), new Vector2(70f, 90f));
+        TMP_Text plusSign = Txt(body_.transform, "plus", "+", 80, Orange, title, new Vector2(0.5f, 0.5f), new Vector2(-10f, -20f), new Vector2(80f, 120f));
         plusSign.fontStyle = FontStyles.Bold;
         Image worldFrame = Img(body_.transform, "worldFrame", chunky, new Vector2(0.5f, 0.5f), new Vector2(190f, -20f), new Vector2(320f, 186f));
         worldFrame.type = Image.Type.Sliced; worldFrame.color = Color.white;

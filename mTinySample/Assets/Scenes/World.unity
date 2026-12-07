@@ -1517,6 +1517,7 @@ MonoBehaviour:
   requireMovement: 1
   requireMultiplier: 0
   requireEmotion: 0
+  requireSound: 0
   requireFinish: 1
   missionCompletePanel: {fileID: 929408714}
   missionFailedPanel: {fileID: 0}
@@ -22088,9 +22089,9 @@ MonoBehaviour:
   m_fontSize: 150
   m_fontSizeBase: 150
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 90
+  m_fontSizeMax: 150
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512

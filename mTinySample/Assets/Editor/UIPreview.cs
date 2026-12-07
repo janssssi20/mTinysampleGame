@@ -11,8 +11,13 @@ using UnityEngine.UI;
 // Output folder: MTINY_PREVIEW_DIR environment variable, else Temp/UIPreview.
 public static class UIPreview
 {
-    private const int Width = 1920;
-    private const int Height = 1080;
+    private static int Width = 1920;
+    private static int Height = 1080;
+
+    // UI Check (see UIAudit): measure each screen as it is captured
+    public static bool Audit;
+    public static void SetSize(int w, int h) { Width = w; Height = h; }
+    public static string Folder => OutDir;
 
     private static string OutDir =>
         Environment.GetEnvironmentVariable("MTINY_PREVIEW_DIR") ?? "Temp/UIPreview";
@@ -135,6 +140,44 @@ public static class UIPreview
         rewards.newCard.SetActive(true);
         Capture("w6_reward");
         Debug.Log("[mTiny] Background previews written to " + Path.GetFullPath(OutDir));
+    }
+
+    // Mini Games: title button, hub and the three games, at three screen
+    // shapes (16:9, a wide phone, a 4:3 tablet). Layout only (not playing).
+    [MenuItem("mTiny/Preview/Capture Mini Games")]
+    public static void CaptureMiniGames()
+    {
+        Directory.CreateDirectory(OutDir);
+        EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", OpenSceneMode.Single);
+        Capture("m0_title");
+        foreach (var size in new[] { new Vector2Int(1920, 1080), new Vector2Int(2268, 1080), new Vector2Int(1440, 1080) })
+        {
+            Width = size.x; Height = size.y;
+            string tag = size.x + "x" + size.y;
+            EditorSceneManager.OpenScene("Assets/Scenes/MiniGames.unity", OpenSceneMode.Single);
+            MiniGamesMenu menu = UnityEngine.Object.FindFirstObjectByType<MiniGamesMenu>(FindObjectsInactive.Include);
+            menu.hub.SetActive(true);
+            foreach (GameObject g in menu.games) g.SetActive(false);
+            Capture("m1_hub_" + tag);
+            menu.hub.SetActive(false);
+            string[] names = { "draw", "golf", "piano" };
+            for (int i = 0; i < 3; i++)
+            {
+                menu.games[i].SetActive(true);
+                // Draw: show a sample sequence in the bar, its third block lit as while running
+                DrawGame draw = menu.games[i].GetComponent<DrawGame>();
+                if (draw != null && draw.sequence != null && draw.sequence.IconCount == 0)
+                {
+                    foreach (DrawBlock b in new[] { DrawBlock.Start, DrawBlock.PenDown, DrawBlock.Square, DrawBlock.TurnLeft, DrawBlock.Star })
+                        draw.sequence.AddVisualBlock(draw.blockSprites[(int)b]);
+                    draw.sequence.Highlight(2, 1);
+                }
+                Capture("m" + (i + 2) + "_" + names[i] + "_" + tag);
+                menu.games[i].SetActive(false);
+            }
+        }
+        Width = 1920; Height = 1080;
+        Debug.Log("[mTiny] Mini Games previews written to " + Path.GetFullPath(OutDir));
     }
 
     [MenuItem("mTiny/Preview/Capture Play Aids")]
@@ -306,6 +349,7 @@ public static class UIPreview
         RenderTexture.active = null;
 
         File.WriteAllBytes(Path.Combine(OutDir, name + ".png"), image.EncodeToPNG());
+        if (Audit) UIAudit.Check(name, camera, Width, Height);
 
         camera.targetTexture = null;
         UnityEngine.Object.DestroyImmediate(image);

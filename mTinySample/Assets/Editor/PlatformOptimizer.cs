@@ -35,6 +35,7 @@ public static class PlatformOptimizer
         ("tiles", new[] { "Assets/Image/Tilemaps1/", "Assets/Image/Tilemaps2 assets/" }),
         ("emotions", new[] { "Assets/Image/emotions/" }),
         ("costumes", new[] { "Assets/Image/costumes/" }),
+        ("minigames", new[] { "Assets/Image/minigames/" }),
         ("layout", new[] { "Assets/Image/layout/", "Assets/Image/cues/", "Assets/Image/" }),
     };
 
